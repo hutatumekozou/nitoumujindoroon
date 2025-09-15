@@ -1,63 +1,31 @@
 import SwiftUI
 
 struct HomeView: View {
-    private let columns = [GridItem(.flexible()), GridItem(.flexible())]
-
     var body: some View {
         NavigationView {
-            ZStack {
-                // グラデーション背景
-                LinearGradient(
-                    gradient: Gradient(colors: [
-                        Color(red: 0.6, green: 0.8, blue: 1.0),
-                        Color(red: 0.4, green: 0.6, blue: 0.9)
-                    ]),
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                )
-                .ignoresSafeArea()
-                
-                VStack(spacing: 20) {
-                    // タイトルセクション
-                    VStack(spacing: 8) {
-                        Text("福祉住環境")
-                            .font(.largeTitle)
-                            .fontWeight(.bold)
-                            .foregroundColor(.black)
-                        
-                        Text("コーディネーター2級")
-                            .font(.largeTitle)
-                            .fontWeight(.bold)
-                            .foregroundColor(.black)
-                        
-                        Text("問題集")
-                            .font(.system(size: 48, weight: .bold))
-                            .fontWeight(.bold)
-                            .foregroundColor(.black)
+            GeometryReader { geo in
+                ScrollView {
+                    VStack(spacing: UIConst.vPad) {
+                        // タイトルカード
+                        TitleCard()
+
+                        // カテゴリグリッド
+                        CategoryGrid()
                     }
-                    .padding(.top, 40)
-                    
-                    // クイズボタングリッド
-                    ScrollView {
-                        LazyVGrid(columns: columns, spacing: 16) {
-                            ForEach(QuizTopic.allCases) { topic in
-                                NavigationLink(destination: QuizView(topic: topic)) {
-                                    Text(topic.title)
-                                        .font(.headline)
-                                        .foregroundColor(Color(red: 0.2, green: 0.4, blue: 0.8))
-                                        .frame(maxWidth: .infinity, minHeight: 72)
-                                        .background(Color.white)
-                                        .cornerRadius(16)
-                                        .shadow(color: .gray.opacity(0.3), radius: 4, x: 0, y: 2)
-                                }
-                                .buttonStyle(PlainButtonStyle())
-                            }
-                        }
-                        .padding(.horizontal, 16)
-                    }
-                    
-                    Spacer()
+                    .frame(maxWidth: UIConst.maxContentWidth)   // 横伸び防止
+                    .padding(.horizontal, UIConst.hPad)
+                    .padding(.vertical, UIConst.vPad)
+                    .padding(.top, 8)
+                    .padding(.bottom, 8)
                 }
+                .frame(maxWidth: .infinity, minHeight: geo.size.height)
+                .background(
+                    // 背景画像
+                    Image("BackgroundSky")
+                        .resizable()
+                        .aspectRatio(contentMode: .fill)
+                        .ignoresSafeArea()
+                )
             }
             .navigationBarHidden(true)
             .onAppear {
@@ -66,3 +34,63 @@ struct HomeView: View {
         }
     }
 }
+
+// MARK: - タイトルカード
+struct TitleCard: View {
+    var body: some View {
+        VStack(spacing: 8) {
+            Text("二等無人航空機\n操縦士（2級）")
+                .font(.system(size: 28, weight: .bold))      // 既存の雰囲気そのまま
+                .foregroundColor(.black)
+                .multilineTextAlignment(.center)
+                .lineLimit(3)
+                .minimumScaleFactor(0.7)
+
+            Text("問題集")
+                .font(.system(size: 34, weight: .bold))
+                .foregroundColor(.black)
+                .multilineTextAlignment(.center)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+        }
+        .padding(.horizontal, UIConst.hPad)
+        .padding(.vertical, UIConst.vPad)
+        .frame(maxWidth: .infinity)
+        .background(
+            RoundedRectangle(cornerRadius: UIConst.corner)
+                .fill(Color.white.opacity(0.9))
+        )
+    }
+}
+
+// MARK: - カテゴリグリッド
+struct CategoryGrid: View {
+    private let columns = [
+        GridItem(.flexible(minimum: 150), spacing: 12),
+        GridItem(.flexible(minimum: 150), spacing: 12)
+    ]
+
+    var body: some View {
+        LazyVGrid(columns: columns, spacing: 12) {
+            ForEach(QuizTopic.allCases) { topic in
+                NavigationLink(destination: QuizView(topic: topic)) {
+                    Text(topic.title)
+                        .font(.system(size: 17, weight: .semibold))
+                        .foregroundColor(Color(red: 0.2, green: 0.4, blue: 0.8))
+                        .multilineTextAlignment(.leading)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.85)
+                        .frame(maxWidth: .infinity, minHeight: UIConst.buttonHeight, alignment: .leading)
+                        .padding(UIConst.hPad)
+                        .background(
+                            RoundedRectangle(cornerRadius: UIConst.corner)
+                                .fill(Color.white)
+                                .shadow(color: .gray.opacity(0.3), radius: 4, x: 0, y: 2)
+                        )
+                }
+                .buttonStyle(PlainButtonStyle())
+            }
+        }
+    }
+}
+

@@ -17,12 +17,14 @@
 		008 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 108 /* HomeView.swift */; };
 		009 /* QuizView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 109 /* QuizView.swift */; };
 		010 /* ResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110 /* ResultView.swift */; };
+		011 /* UIConst.swift in Sources */ = {isa = PBXBuildFile; fileRef = 111 /* UIConst.swift */; };
 		012 /* questions in Resources */ = {isa = PBXBuildFile; fileRef = 202 /* questions */; };
 		013 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 301 /* GoogleMobileAds */; };
+		1DE8FBD22E750F220035333F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1DE8FBD12E750F220035333F /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		100 /* 福祉住環境コーディネーター2級.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "福祉住環境コーディネーター2級.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		100 /* 二等無人航空機操縦士.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "二等無人航空機操縦士.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		101 /* AppMain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppMain.swift; sourceTree = "<group>"; };
 		102 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		103 /* AdsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdsManager.swift; sourceTree = "<group>"; };
@@ -33,6 +35,8 @@
 		108 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		109 /* QuizView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizView.swift; sourceTree = "<group>"; };
 		110 /* ResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultView.swift; sourceTree = "<group>"; };
+		111 /* UIConst.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIConst.swift; sourceTree = "<group>"; };
+		1DE8FBD12E750F220035333F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		201 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		202 /* questions */ = {isa = PBXFileReference; lastKnownFileType = folder; path = questions; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -64,6 +68,7 @@
 				101 /* AppMain.swift */,
 				102 /* AppDelegate.swift */,
 				103 /* AdsManager.swift */,
+				111 /* UIConst.swift */,
 				310 /* Models */,
 				320 /* Repository */,
 				330 /* Utils */,
@@ -112,6 +117,7 @@
 			children = (
 				201 /* Info.plist */,
 				202 /* questions */,
+				1DE8FBD12E750F220035333F /* Assets.xcassets */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -119,7 +125,7 @@
 		500 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				100 /* 福祉住環境コーディネーター2級.app */,
+				100 /* 二等無人航空機操縦士.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -127,9 +133,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		001T /* 福祉住環境コーディネーター2級 */ = {
+		001T /* 二等無人航空機操縦士 */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 002C /* Build configuration list for PBXNativeTarget "福祉住環境コーディネーター2級" */;
+			buildConfigurationList = 002C /* Build configuration list for PBXNativeTarget "二等無人航空機操縦士" */;
 			buildPhases = (
 				001S /* Sources */,
 				001F /* Frameworks */,
@@ -139,12 +145,12 @@
 			);
 			dependencies = (
 			);
-			name = "福祉住環境コーディネーター2級";
+			name = "二等無人航空機操縦士";
 			packageProductDependencies = (
 				301 /* GoogleMobileAds */,
 			);
 			productName = FK2QuizApp;
-			productReference = 100 /* 福祉住環境コーディネーター2級.app */;
+			productReference = 100 /* 二等無人航空機操縦士.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -162,7 +168,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 001C /* Build configuration list for PBXProject "福祉住環境コーディネーター2級" */;
+			buildConfigurationList = 001C /* Build configuration list for PBXProject "二等無人航空機操縦士" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = ja;
 			hasScannedForEncodings = 0;
@@ -179,7 +185,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				001T /* 福祉住環境コーディネーター2級 */,
+				001T /* 二等無人航空機操縦士 */,
 			);
 		};
 /* End PBXProject section */
@@ -189,6 +195,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1DE8FBD22E750F220035333F /* Assets.xcassets in Resources */,
 				012 /* questions in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -210,6 +217,7 @@
 				008 /* HomeView.swift in Sources */,
 				009 /* QuizView.swift in Sources */,
 				010 /* ResultView.swift in Sources */,
+				011 /* UIConst.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -398,7 +406,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		001C /* Build configuration list for PBXProject "福祉住環境コーディネーター2級" */ = {
+		001C /* Build configuration list for PBXProject "二等無人航空機操縦士" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				001D /* Debug */,
@@ -407,7 +415,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		002C /* Build configuration list for PBXNativeTarget "福祉住環境コーディネーター2級" */ = {
+		002C /* Build configuration list for PBXNativeTarget "二等無人航空機操縦士" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				002D /* Debug */,

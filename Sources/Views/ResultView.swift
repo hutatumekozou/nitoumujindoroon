@@ -13,16 +13,28 @@ struct ResultView: View {
     
     private var resultMessage: String {
         switch scorePercentage {
-        case 81...100:
-            return "素晴らしい！完璧に理解されています！\nこの調子で頑張ってください！"
-        case 61...80:
-            return "よくできました！\nもう少し勉強すれば満点も夢じゃありません！"
-        case 41...60:
-            return "まずまずの結果ですね。\n基礎をしっかり固めて再挑戦しましょう！"
-        case 21...40:
+        case 100:
+            return "満点です！おめでとうございます！\nこの調子なら学科試験もきっと大丈夫です。"
+        case 90..<100:
+            return "ほぼ満点です！あと1問でしたね。\n次のクイズでは満点を目指しましょう！"
+        case 80..<90:
+            return "あと少しで満点です！\n素晴らしい結果ですね。このまま満点を目指しましょう！"
+        case 70..<80:
+            return "とても良い感じです！\n合格ラインもきっと見えてきましたね。自信を持って進んでいきましょう！"
+        case 60..<70:
+            return "半分以上正解です！\nこの調子で知識をどんどん増やしていきましょう！"
+        case 50..<60:
+            return "半分正解です！素晴らしい！\nここからはさらに正答率を上げていきましょう！"
+        case 40..<50:
+            return "あと一歩！半分の正解までもう少しです。\nこの調子で頑張りましょう！"
+        case 30..<40:
             return "もう少し頑張りましょう！\n諦めずに勉強を続ければ必ず上達します！"
-        default: // 0-20%
-            return "大丈夫です、最初は誰でもこんなものです。\n一歩ずつ着実に学んでいきましょう！"
+        case 20..<30:
+            return "惜しい！あと少しです。\nまずは30%を目指して頑張りましょう！"
+        case 10..<20:
+            return "1歩ずつ進んでいきましょう！\n合格への第一歩を踏み出しました。この調子で続けていきましょう！"
+        default: // 0..<10
+            return "大丈夫！まだ始まったばかりです。\n一緒に頑張っていきましょう！"
         }
     }
     
@@ -43,16 +55,11 @@ struct ResultView: View {
     
     var body: some View {
         ZStack {
-            // グラデーション背景
-            LinearGradient(
-                gradient: Gradient(colors: [
-                    Color(red: 0.6, green: 0.8, blue: 1.0),
-                    Color(red: 0.4, green: 0.6, blue: 0.9)
-                ]),
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-            .ignoresSafeArea()
+            // 背景画像
+            Image("BackgroundSky")
+                .resizable()
+                .aspectRatio(contentMode: .fill)
+                .ignoresSafeArea()
             
             VStack(spacing: 30) {
                 // タイトル
@@ -91,23 +98,89 @@ struct ResultView: View {
                         .fontWeight(.medium)
                         .foregroundColor(.black)
                         .multilineTextAlignment(.center)
-                    
-                    // 女性のイラスト
-                    if let uiImage = UIImage(named: "woman_illustration") ?? 
-                       UIImage(contentsOfFile: Bundle.main.path(forResource: "woman_illustration", ofType: "png") ?? "") ?? 
-                       UIImage(contentsOfFile: "/Users/kukkiiboy/Desktop/Claude code/FK2QuizApp/Resources/Assets/woman_illustration.png") {
-                        Image(uiImage: uiImage)
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
-                            .frame(width: 200, height: 200)
-                            .clipShape(RoundedRectangle(cornerRadius: 15))
-                    } else {
-                        // フォールバック用のSF Symbol
-                        Image(systemName: "figure.seated.side")
-                            .font(.system(size: 120))
-                            .foregroundColor(illustrationColor)
-                            .frame(width: 200, height: 200)
+
+                    // ドローンのイラスト
+                    VStack(spacing: 10) {
+                        // ドローン本体
+                        ZStack {
+                            // プロペラ
+                            HStack(spacing: 80) {
+                                Circle()
+                                    .stroke(Color.gray, lineWidth: 2)
+                                    .frame(width: 30, height: 30)
+                                Circle()
+                                    .stroke(Color.gray, lineWidth: 2)
+                                    .frame(width: 30, height: 30)
+                            }
+                            .offset(y: -20)
+
+                            HStack(spacing: 80) {
+                                Circle()
+                                    .stroke(Color.gray, lineWidth: 2)
+                                    .frame(width: 30, height: 30)
+                                Circle()
+                                    .stroke(Color.gray, lineWidth: 2)
+                                    .frame(width: 30, height: 30)
+                            }
+                            .offset(y: 20)
+
+                            // 本体
+                            RoundedRectangle(cornerRadius: 15)
+                                .fill(Color.white)
+                                .frame(width: 100, height: 40)
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 15)
+                                        .stroke(Color.gray, lineWidth: 2)
+                                )
+
+                            // カメラ
+                            Circle()
+                                .fill(Color.black)
+                                .frame(width: 20, height: 20)
+                                .offset(y: 15)
+                        }
+
+                        // コントローラー
+                        VStack(spacing: 5) {
+                            RoundedRectangle(cornerRadius: 10)
+                                .fill(Color.orange.opacity(0.3))
+                                .frame(width: 120, height: 60)
+                                .overlay(
+                                    VStack {
+                                        HStack {
+                                            Circle()
+                                                .fill(Color.gray)
+                                                .frame(width: 8, height: 8)
+                                            Circle()
+                                                .fill(Color.gray)
+                                                .frame(width: 8, height: 8)
+                                        }
+                                        .padding(.top, 5)
+
+                                        HStack(spacing: 15) {
+                                            Circle()
+                                                .stroke(Color.gray, lineWidth: 1)
+                                                .frame(width: 15, height: 15)
+                                            Circle()
+                                                .stroke(Color.gray, lineWidth: 1)
+                                                .frame(width: 15, height: 15)
+                                        }
+                                    }
+                                )
+
+                            // 手のイラスト
+                            HStack(spacing: -10) {
+                                RoundedRectangle(cornerRadius: 15)
+                                    .fill(Color.orange.opacity(0.7))
+                                    .frame(width: 30, height: 20)
+                                RoundedRectangle(cornerRadius: 15)
+                                    .fill(Color.orange.opacity(0.7))
+                                    .frame(width: 30, height: 20)
+                            }
+                            .offset(y: -5)
+                        }
                     }
+                    .frame(width: 200, height: 200)
                 }
                 .padding()
                 .background(Color.white.opacity(0.9))
@@ -118,7 +191,7 @@ struct ResultView: View {
                 
                 // ボタン
                 Button(action: {
-                    // 広告表示後に確実に初期画面（メニュー）に戻る
+                    // 広告表示後に自動的に初期画面に戻る
                     AdsManager.shared.showInterstitialAndReturnToRoot()
                 }) {
                     Text("最初に戻る")
@@ -132,5 +205,9 @@ struct ResultView: View {
             .padding()
         }
         .navigationBarHidden(true)
+        .onAppear {
+            // 広告のプリロード
+            AdsManager.shared.preload()
+        }
     }
 }

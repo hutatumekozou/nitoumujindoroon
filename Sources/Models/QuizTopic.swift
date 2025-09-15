@@ -1,41 +1,40 @@
 import Foundation
 
 enum QuizTopic: CaseIterable, Identifiable {
-    case coordinator1, coordinator2
-    case health1, health2
-    case counseling1, counseling2
-    case environment1, environment2
-    case welfare1, welfare2
+    case droneRegulations
+    case flightRestrictions
+    case relatedLaws
+    case aircraftSystems
+    case flightPrinciples
+    case operatorDuties
+    case operationManagement
+    case weatherRisk
 
     var id: String { fileName }
 
     var title: String {
         switch self {
-        case .coordinator1:   return "福祉住環境コーディネーターの役割 1"
-        case .coordinator2:   return "福祉住環境コーディネーターの役割 2"
-        case .health1:        return "疾患・障害別住環境整備 1"
-        case .health2:        return "疾患・障害別住環境整備 2"
-        case .counseling1:    return "相談援助技術 1"
-        case .counseling2:    return "相談援助技術 2"
-        case .environment1:   return "住環境整備の技術 1"
-        case .environment2:   return "住環境整備の技術 2"
-        case .welfare1:       return "福祉用具の活用 1"
-        case .welfare2:       return "福祉用具の活用 2"
+        case .droneRegulations:     return "無人航空機に関する規則"
+        case .flightRestrictions:   return "飛行禁止空域と許可・承認要件"
+        case .relatedLaws:          return "関連法規（重要施設周辺・電波法など）"
+        case .aircraftSystems:      return "無人航空機のシステム（機体構造・種類など）"
+        case .flightPrinciples:     return "無人航空機の飛行原理と操縦方法"
+        case .operatorDuties:       return "操縦者の義務と運航上のマナー"
+        case .operationManagement:  return "操縦者および運航体制（役割分担・緊急時対応など）"
+        case .weatherRisk:          return "気象と運航上のリスク管理"
         }
     }
 
     var fileName: String {
         switch self {
-        case .coordinator1:   return "coordinator_1"
-        case .coordinator2:   return "coordinator_2"
-        case .health1:        return "health_1"
-        case .health2:        return "health_2"
-        case .counseling1:    return "counseling_1"
-        case .counseling2:    return "counseling_2"
-        case .environment1:   return "environment_1"
-        case .environment2:   return "environment_2"
-        case .welfare1:       return "welfare_1"
-        case .welfare2:       return "welfare_2"
+        case .droneRegulations:     return "drone_regulations"
+        case .flightRestrictions:   return "flight_restrictions"
+        case .relatedLaws:          return "related_laws"
+        case .aircraftSystems:      return "aircraft_systems"
+        case .flightPrinciples:     return "flight_principles"
+        case .operatorDuties:       return "operator_duties"
+        case .operationManagement:  return "operation_management"
+        case .weatherRisk:          return "weather_risk"
         }
     }
 }

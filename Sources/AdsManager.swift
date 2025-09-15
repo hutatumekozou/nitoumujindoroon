@@ -24,18 +24,33 @@ class AdsManager: NSObject, ObservableObject {
         #if DEBUG
         return "ca-app-pub-3940256099942544/4411468910" // テスト用
         #else
-        return "ca-app-pub-8365176591962448/3970919969" // 本番用
+        return "ca-app-pub-8365176591962448/8235201633" // 本番用
         #endif
     }
     
     func preload() {
         #if canImport(GoogleMobileAds)
+        // 連打防止
+        guard interstitial == nil else {
+            #if DEBUG
+            print("[Ads] preload skipped. Already loaded.")
+            #endif
+            return
+        }
+        
         let request = GADRequest()
+        
+        #if DEBUG
+        // テスト端末設定
+        GADMobileAds.sharedInstance().requestConfiguration.testDeviceIdentifiers = [GADSimulatorID]
+        print("[Ads] Debug build: using TEST Interstitial \(adUnitID)")
+        #endif
+        
         GADInterstitialAd.load(withAdUnitID: adUnitID, request: request) { [weak self] ad, error in
             guard let self = self else { return }
             if let error = error {
                 #if DEBUG
-                print("[Ads] Failed to load interstitial: \(error.localizedDescription)")
+                print("[Ads] Interstitial load failed: \(error.localizedDescription)")
                 #endif
                 self.interstitial = nil
                 return
@@ -43,9 +58,35 @@ class AdsManager: NSObject, ObservableObject {
             self.interstitial = ad
             self.interstitial?.fullScreenContentDelegate = self
             #if DEBUG
-            print("[Ads] ✅ Interstitial loaded successfully")
+            print("[Ads] Interstitial loaded and ready.")
             #endif
         }
+        #endif
+    }
+    
+    /// 標準的なshow機能 - 仕様書に準拠
+    func show(from viewController: UIViewController) {
+        #if canImport(GoogleMobileAds)
+        guard let ad = interstitial else {
+            #if DEBUG
+            print("[Ads] Interstitial not ready. Call preload() and skip showing.")
+            #endif
+            preload()
+            return
+        }
+        
+        ad.present(fromRootViewController: viewController)
+        #if DEBUG
+        print("[Ads] Interstitial presented.")
+        #endif
+        interstitial = nil // 使い切り
+        // 次回に備えて先行ロード
+        preload()
+        #else
+        // GoogleMobileAds が利用できない場合
+        #if DEBUG
+        print("[Ads] GoogleMobileAds not available, skipping ad display")
+        #endif
         #endif
     }
     
@@ -154,11 +195,33 @@ class AdsManager: NSObject, ObservableObject {
     }
 }
 
+// MARK: - UIApplication Extension for Top ViewController
+extension UIApplication {
+    static func topViewController(base: UIViewController? = {
+        let scene = UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .first { $0.activationState == .foregroundActive }
+        let root = scene?.windows.first { $0.isKeyWindow }?.rootViewController
+        return root
+    }()) -> UIViewController? {
+        if let nav = base as? UINavigationController {
+            return topViewController(base: nav.visibleViewController)
+        }
+        if let tab = base as? UITabBarController, let selected = tab.selectedViewController {
+            return topViewController(base: selected)
+        }
+        if let presented = base?.presentedViewController {
+            return topViewController(base: presented)
+        }
+        return base
+    }
+}
+
 #if canImport(GoogleMobileAds)
 extension AdsManager: GADFullScreenContentDelegate {
     func adDidDismissFullScreenContent(_ ad: GADFullScreenPresentingAd) {
         #if DEBUG
-        print("[Ads] 🚪 Interstitial dismissed by user")
+        print("[Ads] Interstitial dismissed.")
         #endif
         interstitial = nil
         afterDismissCallback?()
@@ -170,7 +233,7 @@ extension AdsManager: GADFullScreenContentDelegate {
     
     func ad(_ ad: GADFullScreenPresentingAd, didFailToPresentFullScreenContentWithError error: Error) {
         #if DEBUG
-        print("[Ads] ❌ Failed to present interstitial: \(error.localizedDescription)")
+        print("[Ads] Interstitial present failed: \(error.localizedDescription)")
         #endif
         interstitial = nil
         afterDismissCallback?()
@@ -182,7 +245,7 @@ extension AdsManager: GADFullScreenContentDelegate {
     
     func adWillPresentFullScreenContent(_ ad: GADFullScreenPresentingAd) {
         #if DEBUG
-        print("[Ads] 🎬 Interstitial will present")
+        print("[Ads] Interstitial will present")
         #endif
     }
 }
